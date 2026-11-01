@@ -1,11 +1,17 @@
 ## include
 
-Ruffの検査対象を次の方針で指定します。
+`include`のデフォルト値は以下である。
+```toml
+include = [
+    "*.py", "*.pyi", "*.pyw", "*.ipynb", "*.md", "**/pyproject.toml", "**/ruff.toml", "**/.ruff.toml"
+]
+```
+
+本プロジェクトでは、簡潔にするため、以下のポリシーを定める。
 
 1. `*.py` のみを対象とし、`*.ipynb` や `*.md` は含めない。
-1. srcレイアウトを前提としているため、`src/**/*.py` を含める。
-2. テストコードとして、`tests/**/*.py` を含める。
-3. PoCやデバッグ用のコードとして、`scripts/**/*.py` を含める。
+2. srcレイアウトを前提としているため、`src/**/*.py` を含める。
+3. テストコードとして、`tests/**/*.py` を含める。
 4. Ruffの設定はプロジェクトルートの `pyproject.toml` に集約し、同ファイルも検査対象に含める。
 
 > [!caution]
@@ -13,15 +19,19 @@ Ruffの検査対象を次の方針で指定します。
 
 ## exclude
 デフォルト値は以下である。
+
 ```txt
 exclude = [
-    ".bzr", ".direnv", ".eggs", ".git", ".git-rewrite", ".hg", ".mypy_cache", ".nox", ".pants.d",
-    ".pytype", ".ruff_cache", ".svn", ".tox", ".venv", "__pypackages__", "_build", "buck-out", "dist", "node_modules", "venv"
+    ".bzr", ".direnv", ".eggs", ".git", ".git-rewrite", ".hg", ".mypy_cache",
+    ".nox", ".pants.d",".pytype", ".ruff_cache", ".svn", ".tox", ".venv",
+    "__pypackages__", "_build", "buck-out", "dist", "node_modules", "venv"
     ]
 ```
 このように多くのRuffで検査するべきではないファイルを除外している。
 
-本プロジェクトは`include`をレイアウトに沿って限定しているが、`src/dist/foo.py`というようなファイルが、混入した場合でも、デフォルト値により検査対象にならない。
+本プロジェクトは検査対象を限定しているが、
+`src/dist/foo.py`というようなファイルが混入した場合でも、
+デフォルト値を書き換えなければ、誤ってRuffの検査対象にならない。
 
 よって、本プロジェクトでは、デフォルト値を書き換えない。
 
@@ -29,11 +39,15 @@ exclude = [
 
 ## extend-exclude
 
-本プロジェクトでは、デフォルト値を書き換えない。
+
 
 ## extend-include
+`include`で指定されたものに加えて、検査対象に含めるファイル。デフォルト値は`[]`である。
 
-本プロジェクトでは、デフォルト値を書き換えない。
+本プロジェクトでは、`scripts/**/*.py`というディレクトリを含める。
+
+
+
 
 ## force-exclude
 
