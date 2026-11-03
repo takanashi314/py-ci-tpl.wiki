@@ -1,4 +1,4 @@
-## `required-version`
+### `required-version`
 
 実行時に要求するRuffのバージョン。条件を満たさない場合、Ruffはエラーで終了する。
 ここで扱うのはRuff側の設定であり、`[tool.uv]`の`required-version`とは別の項目である。
