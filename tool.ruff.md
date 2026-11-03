@@ -376,6 +376,7 @@ previewモードを有効にしていても、コードを持つlint違反を名
 > `show-fixes = false`のまま`--show-fixes`を付けずに実行すると、修正の内訳は省略される。修正件数の要約は表示される。
 
 
+## 参照リンク
 - [Ruffの設定一覧](https://docs.astral.sh/ruff/settings/)
 - [設定ファイルと対象ファイルの探索](https://docs.astral.sh/ruff/configuration/)
 - [自動修正](https://docs.astral.sh/ruff/linter/#fixes)
