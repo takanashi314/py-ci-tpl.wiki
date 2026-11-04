@@ -1,4 +1,4 @@
-## 概要
+## Overview
 本稿では`pyproject.toml`の`[tool.ruff]`について述べる。
 
 > [!caution]
@@ -404,7 +404,7 @@ Pythonの組み込み名に加えて、Ruffが定義済みとして扱う名前�
 > - 自分で`lint.select`を書かない場合: 土台側の選択を引き継ぎ、`lint.ignore`は両方が足し合わされる。
 
 
-## 参照リンク
+## References
 - [Ruffの設定一覧](https://docs.astral.sh/ruff/settings/)
 - [設定ファイルと対象ファイルの探索](https://docs.astral.sh/ruff/configuration/)
 - [自動修正](https://docs.astral.sh/ruff/linter/#fixes)
